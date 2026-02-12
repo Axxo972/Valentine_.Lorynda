@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pour toi ❤️</title>
+    <style>
+        body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: #fed7e2; font-family: sans-serif; overflow: hidden; }
+        #petals-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+        .petal { position: absolute; background: #fbb6ce; border-radius: 150% 0 150% 0; opacity: 0.6; animation: fall linear infinite; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
+        .container { text-align: center; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 80%; max-width: 300px; z-index: 10; }
+        button { padding: 15px; border: none; border-radius: 50px; width: 100%; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        #yesBtn { background: #ed64a6; color: white; }
+        #noBtn { background: #cbd5e0; position: relative; }
+        .dark { background: #1a0000 !important; color: white; }
+        .dark .container { background: #000; border: 1px solid red; }
+    </style>
+</head>
+<body>
+    <div id="petals-container"></div>
+    <div class="container" id="card">
+        <h1 id="txt">Veux-tu être ma valentine ? ❤️</h1>
+        <button id="yesBtn" onclick="sayYes()">OUI 🥰</button>
+        <button id="noBtn" onpointerdown="move()">non 😔</button>
+    </div>
+    <script>
+        const petals = document.getElementById('petals-container');
+        setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            p.style.width = p.style.height = (Math.random()*15+10)+'px';
+            p.style.left = Math.random()*100+'vw';
+            p.style.animationDuration = (Math.random()*3+3)+'s';
+            petals.appendChild(p);
+            setTimeout(() => p.remove(), 6000);
+        }, 500);
+
+        const msgs = ["non 🤨","Sûre ?","Mais..🥺","Stop !","Vilaine 👹","Sah ?🤬","Regarde derrière toi.","Ok t'as gagné..","Menteuse !","BOUCLÉ 🖕"];
+        let i = 0;
+        function move() {
+            const btn = document.getElementById('noBtn');
+            btn.innerText = msgs[i];
+            if(i >= 4) document.body.classList.add('dark');
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px'; btn.style.top = y + 'px';
+            i++; if(i >= msgs.length) i = 0;
+        }
+        function sayYes() {
+            document.getElementById('card').innerHTML = "<h1>T'avais pas le choix ! ❤️</h1>";
+            document.body.classList.remove('dark');
+            document.body.style.background = "#ffafbd";
+        }
+    </script>
+</body>
+</html>
